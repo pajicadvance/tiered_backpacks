@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": ["minecraft:leather", "minecraft:rabbit_hide"],
+    "#": "#tiered_backpacks:leather_backpack_materials",
     "c": "#c:chests/wooden"
   },
   "pattern": [

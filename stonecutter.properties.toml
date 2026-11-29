@@ -2,7 +2,7 @@
 mod.id = "tiered_backpacks"
 mod.name = "Tiered Backpacks"
 mod.group = "me.pajic"
-mod.version = "1.0.21"
+mod.version = "1.0.22"
 mod.description = "Simple tiered backpacks"
 mod.authors = "pajic"
 mod.contributors = "Moonkey"
@@ -48,6 +48,8 @@ dev.runtime_optionals = ["curios", "emi"]
 
 
 ["26.1"]
+dep.jei.coords = "mezz.jei:jei-26.1.2-$loader-api:$version"
+optional.jei = "29.54.0.123"
 mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
 loader.neo = "26.1.2.107"
 optional.shulkerboxtooltip = "5.4.0+26.1.1"
@@ -68,6 +70,8 @@ optional.curios = "15.0.0+26.1.2"
 
 
 ["26.2"]
+dep.jei.coords = "mezz.jei:jei-26.2-$loader-api:$version"
+optional.jei = "30.48.0.244"
 mod.mc_releases = ["26.2"]
 loader.neo = "26.2.0.82"
 optional.shulkerboxtooltip = "5.4.0+26.2"
@@ -88,6 +92,8 @@ optional.curios = "16.0.0+26.2"
 
 
 ["26.3"]
+dep.jei.coords = "mezz.jei:jei-26.3-$loader-api:$version"
+optional.jei = "31.24.0.132"
 mod.mc_releases = ["26.3"]
 dep.ohmega.coords = "maven.modrinth:$id:$version-$loader,26.2"
 loader.neo = "26.3.0.101"

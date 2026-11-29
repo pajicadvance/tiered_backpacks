@@ -20,6 +20,9 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
 
 import java.util.function.Predicate;
 
@@ -28,6 +31,37 @@ public class AttachBackpackRecipe extends CustomRecipe {
 	private static final AttachBackpackRecipe INSTANCE = new AttachBackpackRecipe();
 	public static final MapCodec<AttachBackpackRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
 	public static final StreamCodec<RegistryFriendlyByteBuf, AttachBackpackRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
+
+	private final List<ItemStack> exampleInputs;
+	private final ItemStack exampleOutput;
+
+	private AttachBackpackRecipe() {
+		this(List.of(), ItemStack.EMPTY);
+	}
+
+	private AttachBackpackRecipe(List<ItemStack> exampleInputs, ItemStack exampleOutput) {
+		this.exampleInputs = exampleInputs.stream().map(ItemStack::copy).toList();
+		this.exampleOutput = exampleOutput.copy();
+	}
+
+	public static @Nullable AttachBackpackRecipe example(List<ItemStack> inputs, Level level) {
+		ItemStack output = RecipeExamples.craft(INSTANCE, inputs, level);
+		return output == null ? null : new AttachBackpackRecipe(inputs, output);
+	}
+
+	public ItemStack exampleOutput() {
+		return exampleOutput.copy();
+	}
+
+	@Override
+	public @NotNull List<RecipeDisplay> display() {
+		return exampleOutput.isEmpty() ? super.display() : RecipeExamples.display(exampleInputs, exampleOutput);
+	}
+
+	@Override
+	public boolean isSpecial() {
+		return exampleOutput.isEmpty();
+	}
 
 	@Override
 	public boolean matches(@NotNull CraftingInput input, @NotNull Level level) {
