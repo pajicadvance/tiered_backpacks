@@ -1,2 +1,2 @@
-- Added JEI support for attaching backpacks to and detaching them from chestplates.
-- Leather backpacks can now be crafted from any kind of leather or rabbit hide instead of just regular leather.
+- Added Fabric 26.4 version.
+- Fixed incorrect default keybind.

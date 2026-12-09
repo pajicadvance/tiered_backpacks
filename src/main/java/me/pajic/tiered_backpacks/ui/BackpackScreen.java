@@ -6,7 +6,11 @@ import me.pajic.tiered_backpacks.util.BackpackUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+//? >26.3 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,8 +36,13 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
     }
 
 	@Override
-	public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	//? >26.3 {
+	public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+	//?} else {
+	/*public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		super.extractBackground(graphics, mouseX, mouseY, a);
+	*///?}
 		int x = leftPos + 1;
 		int y = topPos - 1;
         int w = columns <= 9 ? 176 : 176 + (columns - 9) * 18;
@@ -54,12 +63,20 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
         part(graphics, x + w - 4, y + h - 4, 172, 218, 4, 4, 4, 4);
 
 		for (Slot slot : getMenu().slots) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x + slot.x - 2, y + slot.y, 18, 18);
+			//? >26.3 {
+			graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, x + slot.x - 2, y + slot.y, 18, 18);
+			//?} else {
+			/*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x + slot.x - 2, y + slot.y, 18, 18);
+			*///?}
 		}
 	}
 
     private static void part(GuiGraphicsExtractor g, int x, int y, int u, int v, int w, int h, int rW, int rH) {
-        g.blit(RenderPipelines.GUI_TEXTURED, GUI_SPRITE, x, y, u, v, w, h, rW, rH, 256, 256);
+        //? >26.3 {
+        g.blit(GuiPipeline.TEXTURED, GUI_SPRITE, x, y, u, v, w, h, rW, rH, 256, 256);
+        //?} else {
+        /*g.blit(RenderPipelines.GUI_TEXTURED, GUI_SPRITE, x, y, u, v, w, h, rW, rH, 256, 256);
+        *///?}
     }
 
 	@Override

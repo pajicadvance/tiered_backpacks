@@ -2,7 +2,7 @@
 mod.id = "tiered_backpacks"
 mod.name = "Tiered Backpacks"
 mod.group = "me.pajic"
-mod.version = "1.0.22"
+mod.version = "1.0.23"
 mod.description = "Simple tiered backpacks"
 mod.authors = "pajic"
 mod.contributors = "Moonkey"
@@ -10,7 +10,7 @@ mod.license = "MIT"
 
 # links
 mod.sources_url = "https://github.com/pajicadvance/tiered_backpacks"
-mod.homepage_url = "https://modrinth.com/mod/tiered-backpacks"
+mod.homepage_url = "https://pajic.xyz/projects/"
 mod.issues_url = "https://github.com/pajicadvance/tiered_backpacks/issues"
 mod.discord_url = "https://discord.gg/5RkzS66zWb"
 
@@ -23,10 +23,10 @@ publish.env.cf.server = true
 publish.dry_run = false
 
 # loom
-loomx.loom_version = "1.17-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 # dependencies
-loader.fabric = "0.19.5"
+loader.fabric = "0.20.1"
 dep.fzzy_config.coords = "me.fzzyhmstrs:$id:$version"
 dep.fzzy_config.slug = "fzzy-config"
 dep.shulkerboxtooltip.coords = "maven.modrinth:$id:$version-$loader"
@@ -112,3 +112,20 @@ runtime.modmenu = "21.0.0-beta.1"
 mod.mc_compat = "[26.3, 26.4)"
 required.fzzy_config = "0.7.7+26.3+neoforge"
 optional.curios = "17.0.0-beta.3+26.3"
+
+
+["26.4"]
+dep.jei.coords = "mezz.jei:jei-26.3-$loader-api:$version"
+optional.jei = "31.24.0.132"
+mod.mc_releases = ["26.4"]
+dep.ohmega.coords = "maven.modrinth:$id:$version-$loader,26.2"
+optional.shulkerboxtooltip = "5.4.2+26.3"
+optional.trinkets = "4.2.0+26.3"
+optional.ohmega = "1.5.21"
+
+[fabric."26.4"]
+mod.mc_compat = "~26.4-"
+required.fabric-api = "0.169.0+26.4"
+required.fzzy_config = "0.7.7+26.4"
+runtime.modmenu = "22.0.0-beta.1"
+dev.runtime_optionals = ["modmenu"]

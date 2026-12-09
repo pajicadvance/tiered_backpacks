@@ -4,6 +4,7 @@ import me.pajic.tiered_backpacks.TieredBackpacks;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -12,8 +13,19 @@ import org.jetbrains.annotations.NotNull;
 public class BackpackSlot extends Slot {
 
     public BackpackSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        //? >26.3 {
+        super(container, slot, x, y, section(container, slot));
+        //?} else {
+        /*super(container, slot, x, y);
+        *///?}
     }
+
+    //? >26.3 {
+    private static Section section(Container container, int slot) {
+        if (!(container instanceof Inventory)) return Section.CONTAINER;
+        return Inventory.isHotbarSlot(slot) ? Section.HOTBAR : Section.INVENTORY;
+    }
+    //?}
 
     @Override
     public boolean mayPickup(@NotNull Player player) {
