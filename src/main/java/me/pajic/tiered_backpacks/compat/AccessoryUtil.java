@@ -21,4 +21,8 @@ public interface AccessoryUtil {
 
     BackpackItem makeBackpack(BackpackTier tier);
     ItemStack getBackpack(LivingEntity entity);
+
+    default ItemStack getVisibleBackpack(LivingEntity entity) {
+        return getBackpack(entity);
+    }
 }

@@ -4,60 +4,49 @@ import me.pajic.tiered_backpacks.menu.ModMenuTypes;
 import me.pajic.tiered_backpacks.network.ModNetworking;
 import me.pajic.tiered_backpacks.util.BackpackDimensions;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.function.Predicate;
 
 public class BackpackMenu extends AbstractContainerMenu {
 
-    private static final int MAX_CONTENTS_SIZE = 256;
     private final ItemStack backpack;
     private final int padding = 8;
     private final int titleSpace = 10;
-    private final boolean valid;
-    private boolean loaded;
-    private SimpleContainer container = new SimpleContainer(0);
+    @Nullable private final BackpackContainer container;
+    private final Predicate<Player> validator;
 
     public BackpackMenu(int containerId, Inventory playerInventory, ItemStack backpack) {
+        this(
+                containerId, playerInventory, backpack,
+                BackpackUtil.isValidContainerHolder(backpack) ? new BackpackContainer(backpack, playerInventory.player) : null,
+                _ -> true
+        );
+    }
+
+    public BackpackMenu(
+            int containerId,
+            Inventory playerInventory,
+            ItemStack backpack,
+            @Nullable BackpackContainer container,
+            Predicate<Player> validator
+    ) {
         super(ModMenuTypes.BACKPACK_MENU, containerId);
         this.backpack = backpack;
-        this.valid = BackpackUtil.isValidContainerHolder(backpack);
-        if (valid) {
+        this.container = container;
+        this.validator = validator;
+        if (container != null) {
             BackpackDimensions dimensions = BackpackUtil.getBackpackDimensions(backpack);
             int rows = dimensions.rows.get();
             int columns = dimensions.columns.get();
             int width = getWidth(columns);
             int height = getHeight(rows);
-            ItemContainerContents contents = backpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
-            int size = rows * columns;
-            NonNullList<ItemStack> items = NonNullList.withSize(Math.max(size, MAX_CONTENTS_SIZE), ItemStack.EMPTY);
-            contents.copyInto(items);
-            container = new SimpleContainer(size) {
-                @Override
-                public void setChanged() {
-                    super.setChanged();
-                    if (loaded) saveContents();
-                }
-            };
-            for (int i = 0; i < size; i++) container.setItem(i, items.get(i));
-            Player player = playerInventory.player;
-            if (!player.level().isClientSide()) {
-                List<ItemStack> overflow = items.subList(size, items.size()).stream().filter(stack -> !stack.isEmpty()).toList();
-                if (!overflow.isEmpty()) {
-                    saveContents();
-                    overflow.forEach(stack -> BackpackUtil.giveOrDrop(player, stack));
-                }
-            }
-            loaded = true;
             for (int y = 0; y < rows; y++) {
                 for (int x = 0; x < columns; x++) {
                     int slotX = width / 2 - columns * 9 + x * 18 + 1;
@@ -122,16 +111,12 @@ public class BackpackMenu extends AbstractContainerMenu {
     @Override
     public void removed(@NotNull Player player) {
         super.removed(player);
-        if (valid) saveContents();
-    }
-
-    private void saveContents() {
-        backpack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(container.getItems()));
+        if (container != null && validator.test(player)) container.saveContents();
     }
 
     @Override
     public boolean stillValid(@NotNull Player player) {
-        return BackpackUtil.isValidContainerHolder(backpack);
+        return BackpackUtil.isValidContainerHolder(backpack) && validator.test(player);
     }
 
     public ItemStack getBackpack() {

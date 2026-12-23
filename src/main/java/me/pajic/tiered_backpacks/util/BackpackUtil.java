@@ -97,6 +97,19 @@ public class BackpackUtil {
 		if (!stack.isEmpty() && entity.level() instanceof ServerLevel level) entity.spawnAtLocation(level, stack);
 	}
 
+	public static ItemStack getWornBackpack(LivingEntity entity) {
+		if (AccessoryUtil.INSTANCE != null) {
+			ItemStack backpack = AccessoryUtil.INSTANCE.getVisibleBackpack(entity);
+			if (!backpack.isEmpty()) return backpack;
+		}
+		ItemStack chestStack = entity.getItemBySlot(EquipmentSlot.CHEST);
+		if (chestStack.is(BACKPACKS)) return chestStack;
+		if (!isChestplateWithBackpackAttached(chestStack)) return ItemStack.EMPTY;
+		ItemStack backpack = stackByTier(chestStack);
+		backpack.set(DataComponents.DYED_COLOR, chestStack.get(ModDataComponents.STORED_BACKPACK_DYE));
+		return backpack;
+	}
+
 	public static boolean isValidContainerHolder(ItemStack stack) {
 		return stack.is(BACKPACKS) || isChestplateWithBackpackAttached(stack);
 	}

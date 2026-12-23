@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tiered_backpacks:block/diamond_backpack"
+    },
+    "facing=east": {
+      "model": "tiered_backpacks:block/diamond_backpack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tiered_backpacks:block/diamond_backpack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tiered_backpacks:block/diamond_backpack",
+      "y": 270
+    }
+  }
+}

@@ -10,6 +10,8 @@ See [Gallery](https://modrinth.com/mod/tiered-backpacks/gallery) tab for recipes
 - Size of each backpack fully configurable up to 16x16 slots, with reasonable defaults out of the box
 - Open backpacks by right-clicking them, or from your inventory by pressing a keybind (default B)
 - Backpacks can be attached to and detached from chestplates. The Netherite Backpack can only be attached to fireproof chestplates (like netherite). The attached backpack can be opened by pressing a keybind (default B) while the chestplate is equipped
+- Backpacks show up as 3D models in hand, on the player's back when equipped, and when placed down
+- Backpacks can be placed down by shift + right-clicking. Right-clicking a placed backpack opens it, and breaking it returns the backpack in item form and keeps contents and color
 - All backpacks except netherite are dyeable like other leather equipment
 - Upgrading backpacks keeps their contents and color
 - Extensive configuration for toggling equip and open methods and other rules

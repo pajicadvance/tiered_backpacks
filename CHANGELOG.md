@@ -1,2 +1,2 @@
-- Added Fabric 26.4 version.
-- Fixed incorrect default keybind.
+- Backpacks now show up as 3D models in hand and on the player's back when worn in the chest slot, in an accessory slot or attached to a chestplate.
+- Backpacks can now be placed as blocks by sneaking and right-clicking. Placed backpacks keep their contents and color, and can be opened by right-clicking.

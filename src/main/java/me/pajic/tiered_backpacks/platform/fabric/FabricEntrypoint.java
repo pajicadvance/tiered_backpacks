@@ -4,6 +4,7 @@ package me.pajic.tiered_backpacks.platform.fabric;
 
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import me.pajic.tiered_backpacks.TieredBackpacks;
+import me.pajic.tiered_backpacks.block.ModBlocks;
 import me.pajic.tiered_backpacks.component.ModDataComponents;
 import me.pajic.tiered_backpacks.item.ModItems;
 import me.pajic.tiered_backpacks.menu.ModMenuTypes;
@@ -26,6 +27,7 @@ public class FabricEntrypoint implements ModInitializer {
 	public void onInitialize() {
 		TieredBackpacks.onInitialize();
         ModDataComponents.init();
+        ModBlocks.init();
         ModItems.init();
         ModMenuTypes.init();
         ModNetworking.init();
@@ -43,6 +45,16 @@ public class FabricEntrypoint implements ModInitializer {
                 BuiltInRegistries.MENU,
                 TieredBackpacks.id("backpack_menu"),
                 ModMenuTypes.BACKPACK_MENU
+        );
+        ModBlocks.BACKPACKS.forEach((tier, block) -> Registry.register(
+                BuiltInRegistries.BLOCK,
+                TieredBackpacks.id(tier.getSerializedName() + "_backpack"),
+                block
+        ));
+        Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                TieredBackpacks.id("backpack"),
+                ModBlocks.BACKPACK_BLOCK_ENTITY
         );
         Registry.register(
                 BuiltInRegistries.ITEM,

@@ -30,5 +30,14 @@ public class CuriosCompat implements AccessoryUtil {
         }
         return ItemStack.EMPTY;
     }
+
+    @Override
+    public ItemStack getVisibleBackpack(LivingEntity entity) {
+        return CuriosApi.getCuriosInventory(entity).stream()
+                .flatMap(handler -> handler.findCurios(stack -> stack.is(BackpackUtil.BACKPACKS)).stream())
+                .filter(result -> result.slotContext().visible())
+                .map(SlotResult::stack)
+                .findFirst().orElse(ItemStack.EMPTY);
+    }
 }
 *///?}

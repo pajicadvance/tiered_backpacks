@@ -1,0 +1,7 @@
+{
+  "parent": "tiered_backpacks:block/template_backpack_trimmed",
+  "textures": {
+    "base": "tiered_backpacks:block/backpack",
+    "overlay": "tiered_backpacks:block/golden_backpack_overlay"
+  }
+}

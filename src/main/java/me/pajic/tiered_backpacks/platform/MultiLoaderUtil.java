@@ -5,6 +5,7 @@ import me.pajic.tiered_backpacks.platform.fabric.FabricLoaderUtil;
 import me.pajic.tiered_backpacks.ui.BackpackMenu;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
@@ -15,5 +16,9 @@ public interface MultiLoaderUtil {
     boolean isDevEnv();
     void sendToServer(CustomPacketPayload payload);
     MenuType<BackpackMenu> constructMenu();
-    void openBackpackScreen(Player player, ItemStack backpack);
+    void openBackpackScreen(Player player, ItemStack backpack, MenuConstructor menuConstructor);
+
+    default void openBackpackScreen(Player player, ItemStack backpack) {
+        openBackpackScreen(player, backpack, (containerId, inventory, _) -> new BackpackMenu(containerId, inventory, backpack));
+    }
 }

@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -43,12 +44,12 @@ public class FabricLoaderUtil implements MultiLoaderUtil {
 
     @SuppressWarnings("resource")
     @Override
-    public void openBackpackScreen(Player player, ItemStack backpack) {
+    public void openBackpackScreen(Player player, ItemStack backpack, MenuConstructor menuConstructor) {
         if (!player.level().isClientSide()) {
             player.openMenu(new ExtendedMenuProvider<ModNetworking.S2CBackpackScreenPayload>() {
                 @Override
-                public @NotNull AbstractContainerMenu createMenu(int i, @NotNull Inventory inventory, @NotNull Player player) {
-                    return new BackpackMenu(i, inventory, backpack);
+                public AbstractContainerMenu createMenu(int i, @NotNull Inventory inventory, @NotNull Player player) {
+                    return menuConstructor.createMenu(i, inventory, player);
                 }
 
                 @Override @NotNull

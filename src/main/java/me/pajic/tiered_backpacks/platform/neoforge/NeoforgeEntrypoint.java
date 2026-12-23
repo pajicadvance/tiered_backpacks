@@ -3,6 +3,7 @@ package me.pajic.tiered_backpacks.platform.neoforge;
 //? neoforge {
 
 /*import me.pajic.tiered_backpacks.TieredBackpacks;
+import me.pajic.tiered_backpacks.block.ModBlocks;
 import me.pajic.tiered_backpacks.component.ModDataComponents;
 import me.pajic.tiered_backpacks.item.ModItems;
 import me.pajic.tiered_backpacks.menu.ModMenuTypes;
@@ -38,6 +39,7 @@ public class NeoforgeEntrypoint {
     @SubscribeEvent
     private static void initRegistry(RegisterEvent event) {
         ModDataComponents.init();
+        ModBlocks.init();
         ModItems.init();
         ModMenuTypes.init();
         ModNetworking.init();
@@ -51,6 +53,16 @@ public class NeoforgeEntrypoint {
         event.register(
                 Registries.MENU,
                 registry -> registry.register(TieredBackpacks.id("backpack_menu"), ModMenuTypes.BACKPACK_MENU)
+        );
+        event.register(
+                Registries.BLOCK,
+                registry -> ModBlocks.BACKPACKS.forEach((tier, block) ->
+                        registry.register(TieredBackpacks.id(tier.getSerializedName() + "_backpack"), block)
+                )
+        );
+        event.register(
+                Registries.BLOCK_ENTITY_TYPE,
+                registry -> registry.register(TieredBackpacks.id("backpack"), ModBlocks.BACKPACK_BLOCK_ENTITY)
         );
         event.register(
                 Registries.ITEM,

@@ -5,6 +5,7 @@ package me.pajic.tiered_backpacks.platform.neoforge;
 /*import me.pajic.tiered_backpacks.TieredBackpacks;
 import me.pajic.tiered_backpacks.keybind.ModKeybinds;
 import me.pajic.tiered_backpacks.menu.ModMenuTypes;
+import me.pajic.tiered_backpacks.render.BackpackTintSource;
 import me.pajic.tiered_backpacks.ui.BackpackScreen;
 import me.pajic.tiered_backpacks.util.BackpackClientUtil;
 import net.minecraft.client.Minecraft;
@@ -13,8 +14,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
+import java.util.List;
 
 @EventBusSubscriber(modid = TieredBackpacks.MOD_ID, value = Dist.CLIENT)
 public class NeoforgeClientEventSubscriber {
@@ -27,6 +31,11 @@ public class NeoforgeClientEventSubscriber {
     @SubscribeEvent
     private static void initMenuTypes(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.BACKPACK_MENU, BackpackScreen::new);
+    }
+
+    @SubscribeEvent
+    private static void initBlockTints(RegisterColorHandlersEvent.BlockTintSources event) {
+        event.register(List.of(new BackpackTintSource()), BackpackTintSource.getTintedBlocks());
     }
 
     @SubscribeEvent
