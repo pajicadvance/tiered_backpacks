@@ -24,24 +24,30 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SmithingMenuMixin extends ItemCombinerMenu {
 
     public SmithingMenuMixin(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, ContainerLevelAccess access, ItemCombinerMenuSlotDefinition slotDefinition) {
+        //? >=26.1 {
         super(menuType, containerId, inventory, access, slotDefinition);
+        //?} else {
+        /*super(menuType, containerId, inventory, access);
+        *///?}
     }
 
     @Inject(
+			//~ if <26.1 '"lambda$createResult$0"' -> '"createResult"'
 			method = "lambda$createResult$0",
             at = @At(
 					value = "FIELD",
 					target = "Lnet/minecraft/world/inventory/SmithingMenu;resultSlots:Lnet/minecraft/world/inventory/ResultContainer;",
+					//~ if <26.1 '0' -> '1'
 					ordinal = 0,
 					opcode = Opcodes.GETFIELD
 			)
     )
     private void handleDiamondBackpackUpgrade(
             CallbackInfo ci,
-            @Local(argsOnly = true, name = "recipe") RecipeHolder<SmithingRecipe> recipe,
-            @Local(name = "result") ItemStack result
+            @Local RecipeHolder<SmithingRecipe> recipe,
+            @Local ItemStack result
     ) {
-        if (recipe.id().identifier().equals(TieredBackpacks.id("netherite_backpack_smithing"))) {
+        if (recipe.id()/*? >=26.1 {*/.identifier()/*?}*/.equals(TieredBackpacks.id("netherite_backpack_smithing"))) {
             result.set(DataComponents.CONTAINER, slots.get(1).getItem().getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
         }
     }

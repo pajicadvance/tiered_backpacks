@@ -26,7 +26,7 @@ public class BackpackMenu extends AbstractContainerMenu {
         this(
                 containerId, playerInventory, backpack,
                 BackpackUtil.isValidContainerHolder(backpack) ? new BackpackContainer(backpack, playerInventory.player) : null,
-                _ -> true
+                player -> true
         );
     }
 

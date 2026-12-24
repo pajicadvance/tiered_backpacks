@@ -34,6 +34,8 @@ public class NeoforgeEntrypoint {
 	private static void onCommonSetup(FMLCommonSetupEvent event) {
         TieredBackpacks.onInitialize();
         if (CompatFlags.SHULKER_BOX_TOOLTIP_LOADED) PreviewExtensionPoint.register();
+        //? <26.1
+        //event.enqueueWork(ModItems::registerCauldronInteractions);
 	}
 
     @SubscribeEvent
@@ -132,7 +134,7 @@ public class NeoforgeEntrypoint {
         registrar.playToClient(
                 ModNetworking.S2CBackpackScreenPayload.TYPE,
                 ModNetworking.S2CBackpackScreenPayload.CODEC,
-                (_, _) -> {}
+                (payload, context) -> {}
         );
     }
 }

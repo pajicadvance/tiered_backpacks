@@ -9,9 +9,11 @@ import me.pajic.tiered_backpacks.util.BackpackUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+//? >=26.1
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+//? >=26.1
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -22,7 +24,14 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import org.jetbrains.annotations.Nullable;
+//? >=26.1 {
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
+//?} else {
+/*import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
+*///?}
 
 import java.util.function.Predicate;
 
@@ -40,6 +49,8 @@ public class AttachBackpackRecipe extends CustomRecipe {
 	}
 
 	private AttachBackpackRecipe(List<ItemStack> exampleInputs, ItemStack exampleOutput) {
+		//? <26.1
+		//super(CraftingBookCategory.MISC);
 		this.exampleInputs = exampleInputs.stream().map(ItemStack::copy).toList();
 		this.exampleOutput = exampleOutput.copy();
 	}
@@ -53,10 +64,27 @@ public class AttachBackpackRecipe extends CustomRecipe {
 		return exampleOutput.copy();
 	}
 
+	//? >=26.1 {
 	@Override
 	public @NotNull List<RecipeDisplay> display() {
 		return exampleOutput.isEmpty() ? super.display() : RecipeExamples.display(exampleInputs, exampleOutput);
 	}
+	//?} else {
+	/*@Override
+	public @NotNull NonNullList<Ingredient> getIngredients() {
+		return RecipeExamples.ingredients(exampleInputs);
+	}
+
+	@Override
+	public @NotNull ItemStack getResultItem(@NotNull HolderLookup.Provider registries) {
+		return exampleOutput();
+	}
+
+	@Override
+	public boolean canCraftInDimensions(int width, int height) {
+		return width * height >= 2;
+	}
+	*///?}
 
 	@Override
 	public boolean isSpecial() {
@@ -70,13 +98,18 @@ public class AttachBackpackRecipe extends CustomRecipe {
 		ItemStack backpack = findBackpack(input);
 		if (chestplate.isEmpty() || backpack.isEmpty() || BackpackUtil.isChestplateWithBackpackAttached(chestplate)) return false;
 		if (backpack.is(ModItems.NETHERITE_BACKPACK)) {
+			//? >=26.1 {
 			DamageResistant resist = chestplate.get(DataComponents.DAMAGE_RESISTANT);
 			return resist != null && resist.types().stream().anyMatch(type -> type.is(DamageTypeTags.IS_FIRE));
+			//?} else {
+			/*return chestplate.has(DataComponents.FIRE_RESISTANT);
+			*///?}
 		}
 		return true;
 	}
 
 	@Override
+	//~ if <26.1 'CraftingInput input' -> 'CraftingInput input, @NotNull HolderLookup.Provider registries'
 	public @NotNull ItemStack assemble(@NotNull CraftingInput input) {
 		ItemStack chestplate = findChestplate(input);
 		ItemStack backpack = findBackpack(input);

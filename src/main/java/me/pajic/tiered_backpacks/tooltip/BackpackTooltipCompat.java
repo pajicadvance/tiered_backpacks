@@ -5,11 +5,16 @@ import com.misterpemodder.shulkerboxtooltip.api.provider.PreviewProviderRegistry
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import me.pajic.tiered_backpacks.TieredBackpacks;
 import me.pajic.tiered_backpacks.item.BackpackItem;
+//? >=26.1
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
+//? >=26.1 {
 import net.minecraft.world.item.equipment.Equippable;
+//?} else {
+/*import net.minecraft.world.item.Equipable;
+*///?}
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -26,8 +31,12 @@ public class BackpackTooltipCompat implements ShulkerBoxTooltipApi {
                 items.add(item);
                 return;
             }
+            //? >=26.1 {
             Equippable equippable = item.components().get(DataComponents.EQUIPPABLE);
             if (equippable != null && equippable.slot() == EquipmentSlot.CHEST) items.add(item);
+            //?} else {
+            /*if (item instanceof Equipable equipable && equipable.getEquipmentSlot() == EquipmentSlot.CHEST) items.add(item);
+            *///?}
         });
         registry.register(TieredBackpacks.id("backpack_tooltip"), new BackpackPreviewProvider(), items);
     }

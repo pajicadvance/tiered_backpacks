@@ -2,7 +2,12 @@ package me.pajic.tiered_backpacks.ui;
 
 import me.pajic.tiered_backpacks.TieredBackpacks;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
+//? >=26.1 {
 import net.minecraft.tags.ItemTags;
+//?} else {
+/*import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
+*///?}
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -39,6 +44,10 @@ public class BackpackSlot extends Slot {
 
     private boolean check(ItemStack stack) {
         if (BackpackUtil.isValidContainerHolder(stack)) return false;
+        //? >=26.1 {
         return TieredBackpacks.CONFIG.canStoreShulkers.get() || !stack.is(ItemTags.SHULKER_BOXES);
+        //?} else {
+        /*return TieredBackpacks.CONFIG.canStoreShulkers.get() || !(Block.byItem(stack.getItem()) instanceof ShulkerBoxBlock);
+        *///?}
     }
 }

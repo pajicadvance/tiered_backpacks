@@ -1,5 +1,7 @@
 package me.pajic.tiered_backpacks.compat;
 
+//? >=26.1 {
+
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.TrinketsApi;
 import me.pajic.tiered_backpacks.item.BackpackItem;
@@ -31,3 +33,4 @@ public class TrinketsCompat implements AccessoryUtil {
 				.findFirst().orElse(ItemStack.EMPTY);
 	}
 }
+//?}

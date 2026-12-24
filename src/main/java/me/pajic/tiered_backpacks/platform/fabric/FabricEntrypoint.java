@@ -12,7 +12,11 @@ import me.pajic.tiered_backpacks.network.ModNetworking;
 import me.pajic.tiered_backpacks.recipe.ModRecipes;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
 import net.fabricmc.api.ModInitializer;
+//? >=26.1 {
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+//?} else {
+/*import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+*///?}
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
@@ -96,7 +100,9 @@ public class FabricEntrypoint implements ModInitializer {
                 TieredBackpacks.id("crafting_special_detach_backpack"),
                 ModRecipes.DETACH_BACKPACK
         );
+        //~ if <26.1 'CreativeModeTabEvents.modifyOutputEvent' -> 'ItemGroupEvents.modifyEntriesEvent'
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->
+                //~ if <26.1 'insertBefore' -> 'addBefore'
                 entries.insertBefore(Items.COMPASS,
                         ModItems.LEATHER_BACKPACK,
                         ModItems.COPPER_BACKPACK,
@@ -106,12 +112,15 @@ public class FabricEntrypoint implements ModInitializer {
                         ModItems.NETHERITE_BACKPACK
                 )
         );
+        //~ if <26.1 'serverboundPlay' -> 'playC2S'
         PayloadTypeRegistry.serverboundPlay().register(ModNetworking.C2SOpenBackpackPayload.TYPE, ModNetworking.C2SOpenBackpackPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(
                 ModNetworking.C2SOpenBackpackPayload.TYPE,
                 (payload, context) ->
                         BackpackUtil.tryOpenBackpack(payload.openMethod(), context.player())
         );
+        //? <26.1
+        //ModItems.registerCauldronInteractions();
 	}
 }
 //?}

@@ -12,8 +12,10 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
+//? >=26.1
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+//? >=26.1
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,6 +56,10 @@ public class TieredBackpacksJeiPlugin implements IModPlugin {
     }
 
     private static RecipeHolder<CraftingRecipe> holder(String path, CraftingRecipe recipe) {
+        //? >=26.1 {
         return new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, TieredBackpacks.id("jei/" + path)), recipe);
+        //?} else {
+        /*return new RecipeHolder<>(TieredBackpacks.id("jei/" + path), recipe);
+        *///?}
     }
 }

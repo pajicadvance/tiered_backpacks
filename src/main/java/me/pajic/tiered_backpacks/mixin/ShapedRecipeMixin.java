@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class ShapedRecipeMixin {
 
     @ModifyReturnValue(
+            //~ if <26.1 'CraftingInput;)' -> 'CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)'
             method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN")
     )
@@ -29,6 +30,7 @@ public class ShapedRecipeMixin {
                         );
                         original.set(
                                 DataComponents.DYED_COLOR,
+                                //~ if <26.1 'LEATHER_COLOR)' -> 'LEATHER_COLOR, true)'
                                 stack.getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(DyedItemColor.LEATHER_COLOR))
                         );
                     });

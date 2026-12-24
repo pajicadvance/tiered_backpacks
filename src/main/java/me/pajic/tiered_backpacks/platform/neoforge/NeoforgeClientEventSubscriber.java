@@ -18,7 +18,14 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
+//? >=26.1 {
 import java.util.List;
+//?} else {
+/^import me.pajic.tiered_backpacks.block.ModBlocks;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+^///?}
 
 @EventBusSubscriber(modid = TieredBackpacks.MOD_ID, value = Dist.CLIENT)
 public class NeoforgeClientEventSubscriber {
@@ -33,13 +40,31 @@ public class NeoforgeClientEventSubscriber {
         event.register(ModMenuTypes.BACKPACK_MENU, BackpackScreen::new);
     }
 
+    //? >=26.1 {
     @SubscribeEvent
     private static void initBlockTints(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(new BackpackTintSource()), BackpackTintSource.getTintedBlocks());
     }
+    //?} else {
+    /^@SubscribeEvent
+    private static void initBlockTints(RegisterColorHandlersEvent.Block event) {
+        event.register(new BackpackTintSource(), BackpackTintSource.getTintedBlocks());
+    }
+
+    @SubscribeEvent
+    private static void initItemTints(RegisterColorHandlersEvent.Item event) {
+        event.register(BackpackTintSource::getItemColor, BackpackTintSource.getTintedBlocks());
+    }
+
+    @SubscribeEvent
+    private static void initRenderLayers(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ModBlocks.BACKPACKS.values().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout())));
+    }
+    ^///?}
 
     @SubscribeEvent
     private static void initKeybinds(RegisterKeyMappingsEvent event) {
+        //? >=26.1
         event.registerCategory(ModKeybinds.MOD_KEYS);
         event.register(ModKeybinds.OPEN_BACKPACK);
     }

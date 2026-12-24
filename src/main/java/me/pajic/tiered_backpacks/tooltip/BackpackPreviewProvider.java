@@ -26,8 +26,12 @@ public class BackpackPreviewProvider implements PreviewProvider {
     @Override
     public List<ItemStack> getInventory(@NotNull PreviewContext context) {
         ItemContainerContents contents = context.stack().getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        //? >=26.1 {
         //~ if >26.2 'allItemsCopyStream' -> 'itemCopies'
         return contents.itemCopies().toList();
+        //?} else {
+        /*return contents.stream().toList();
+        *///?}
     }
 
     @Override

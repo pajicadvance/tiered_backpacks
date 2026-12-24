@@ -1,2 +1,4 @@
 - Backpacks now show up as 3D models in hand and on the player's back when worn in the chest slot, in an accessory slot or attached to a chestplate.
 - Backpacks can now be placed as blocks by sneaking and right-clicking. Placed backpacks keep their contents and color, and can be opened by right-clicking.
+- Chestplates with an attached backpack now show a small backpack icon in the corner of the item slot, matching the tier and color of the backpack.
+- Added support for Minecraft 1.21.1 on Fabric and NeoForge.

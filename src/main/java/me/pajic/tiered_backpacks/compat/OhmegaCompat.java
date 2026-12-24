@@ -19,6 +19,7 @@ public class OhmegaCompat implements AccessoryUtil {
     @Override
 	public ItemStack getBackpack(LivingEntity entity) {
 		if (entity instanceof Player player) {
+			//~ if <26.1 'getAccessoryStacks' -> 'getStacks'
 			var list = AccessoryHelper.getAccessoryStacks(player).stream().filter(stack -> stack.is(BackpackUtil.BACKPACKS)).toList();
 			if (!list.isEmpty()) return list.getFirst();
 		}

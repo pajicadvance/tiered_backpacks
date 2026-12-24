@@ -1,5 +1,7 @@
 package me.pajic.tiered_backpacks.mixin;
 
+//? >=26.1 {
+
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
@@ -19,3 +21,4 @@ public class BundleContentsMixin {
         return original && !BackpackUtil.isValidContainerHolder(itemToAdd);
     }
 }
+//?}

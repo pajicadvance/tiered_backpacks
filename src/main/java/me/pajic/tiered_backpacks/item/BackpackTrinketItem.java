@@ -1,5 +1,7 @@
 package me.pajic.tiered_backpacks.item;
 
+//? >=26.1 {
+
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.callback.TrinketCallback;
 import me.pajic.tiered_backpacks.util.BackpackTier;
@@ -19,3 +21,4 @@ public class BackpackTrinketItem extends BackpackItem implements TrinketCallback
 		return entity instanceof Player p ? BackpackUtil.canUnequipBackpack(p, stack) : TrinketCallback.super.canUnequip(stack, slot, entity);
 	}
 }
+//?}

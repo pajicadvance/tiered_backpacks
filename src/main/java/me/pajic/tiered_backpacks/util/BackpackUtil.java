@@ -7,6 +7,7 @@ import me.pajic.tiered_backpacks.item.ModItems;
 import me.pajic.tiered_backpacks.platform.MultiLoaderUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+//? >=26.1
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
+//? >=26.1
 import net.minecraft.world.level.GameType;
 
 public class BackpackUtil {
@@ -28,6 +30,7 @@ public class BackpackUtil {
 	public static void tryOpenBackpack(int openMethod, ServerPlayer player) {
 		ItemStack backpack = switch (openMethod) {
 			case 0 -> TieredBackpacks.CONFIG.canOpenFromInventory.get() ?
+					//~ if <26.1 'getNonEquipmentItems()' -> 'items'
 					player.getInventory().getNonEquipmentItems().stream()
 							.filter(stack -> stack.is(BACKPACKS))
 							.findFirst().orElse(ItemStack.EMPTY) :
@@ -56,6 +59,7 @@ public class BackpackUtil {
 		};
 	}
 
+	//? >=26.1 {
 	public static Item.Properties createProperties(BackpackTier tier) {
 		return tier == BackpackTier.NETHERITE ?
 				TieredBackpacks.CONFIG.canEquipInChestSlot.get() ? new Item.Properties()
@@ -83,10 +87,24 @@ public class BackpackUtil {
 						.component(ModDataComponents.BACKPACK_TIER, tier)
 						.setId(ResourceKey.create(Registries.ITEM, TieredBackpacks.id(tier.getSerializedName() + "_backpack")));
 	}
+	//?} else {
+	/*public static Item.Properties createProperties(BackpackTier tier) {
+		Item.Properties properties = new Item.Properties()
+				.stacksTo(1)
+				.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+				.component(ModDataComponents.BACKPACK_TIER, tier);
+		return tier == BackpackTier.NETHERITE ? properties.fireResistant() : properties;
+	}
+	*///?}
 
 	public static boolean canUnequipBackpack(Player player, ItemStack backpack) {
+		//? >=26.1 {
 		GameType mode = player.gameMode();
-		if (mode != null && mode.isSurvival() && TieredBackpacks.CONFIG.preventUnequipWhenNotEmpty.get() && BackpackUtil.isValidContainerHolder(backpack)) {
+		boolean survival = mode != null && mode.isSurvival();
+		//?} else {
+		/*boolean survival = !player.isCreative() && !player.isSpectator();
+		*///?}
+		if (survival && TieredBackpacks.CONFIG.preventUnequipWhenNotEmpty.get() && BackpackUtil.isValidContainerHolder(backpack)) {
 			return ItemContainerContents.EMPTY.equals(backpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 		}
 		return true;
@@ -94,6 +112,7 @@ public class BackpackUtil {
 
 	public static void giveOrDrop(LivingEntity entity, ItemStack stack) {
 		if (entity instanceof Player player && player.addItem(stack)) return;
+		//~ if <26.1 '(level, stack)' -> '(stack)'
 		if (!stack.isEmpty() && entity.level() instanceof ServerLevel level) entity.spawnAtLocation(level, stack);
 	}
 

@@ -19,6 +19,6 @@ public interface MultiLoaderUtil {
     void openBackpackScreen(Player player, ItemStack backpack, MenuConstructor menuConstructor);
 
     default void openBackpackScreen(Player player, ItemStack backpack) {
-        openBackpackScreen(player, backpack, (containerId, inventory, _) -> new BackpackMenu(containerId, inventory, backpack));
+        openBackpackScreen(player, backpack, (containerId, inventory, user) -> new BackpackMenu(containerId, inventory, backpack));
     }
 }

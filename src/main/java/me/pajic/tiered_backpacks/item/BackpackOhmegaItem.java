@@ -5,7 +5,7 @@ import me.pajic.tiered_backpacks.util.BackpackTier;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class BackpackOhmegaItem extends BackpackItem implements IAccessory {
 
@@ -14,7 +14,7 @@ public class BackpackOhmegaItem extends BackpackItem implements IAccessory {
 	}
 
 	@Override
-	public boolean canUnequip(@NonNull Player player, @NonNull ItemStack stack) {
+	public boolean canUnequip(@NotNull Player player, @NotNull ItemStack stack) {
 		return BackpackUtil.canUnequipBackpack(player, stack);
 	}
 }

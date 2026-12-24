@@ -1,5 +1,7 @@
 package me.pajic.tiered_backpacks.mixin.client;
 
+//? >=26.1 {
+
 import me.pajic.tiered_backpacks.render.BackpackRenderState;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
@@ -16,3 +18,4 @@ public class AvatarRenderStateMixin implements BackpackRenderState {
 		return ac$backpack;
 	}
 }
+//?}

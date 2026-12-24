@@ -3,12 +3,14 @@ package me.pajic.tiered_backpacks.ui;
 import me.pajic.tiered_backpacks.keybind.ModKeybinds;
 import me.pajic.tiered_backpacks.util.BackpackDimensions;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
+//~ if <26.1 'GuiGraphicsExtractor;' -> 'GuiGraphics;'
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+//? >=26.1
 import net.minecraft.client.input.KeyEvent;
 //? >26.3 {
 import net.minecraft.client.gui.GuiPipeline;
-//?} else {
+//?} else if >=26.1 {
 /*import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 import net.minecraft.network.chat.Component;
@@ -25,8 +27,15 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
     private final int columns;
 
     public BackpackScreen(BackpackMenu menu, Inventory playerInventory, Component ignored) {
+        //? >=26.1 {
 		BackpackDimensions dimensions = BackpackUtil.getBackpackDimensions(menu.getBackpack());
         super(menu, playerInventory, menu.getBackpack().getHoverName(), menu.getWidth(dimensions.columns.get()), menu.getHeight(dimensions.rows.get()));
+        //?} else {
+        /*super(menu, playerInventory, menu.getBackpack().getHoverName());
+        BackpackDimensions dimensions = BackpackUtil.getBackpackDimensions(menu.getBackpack());
+        imageWidth = menu.getWidth(dimensions.columns.get());
+        imageHeight = menu.getHeight(dimensions.rows.get());
+        *///?}
         rows = dimensions.rows.get();
         columns = dimensions.columns.get();
         titleLabelY = 5;
@@ -39,7 +48,9 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 	//? >26.3 {
 	public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
-	//?} else {
+	//?} else if <26.1 {
+	/*protected void renderBg(@NotNull GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+	*///?} else {
 	/*public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		super.extractBackground(graphics, mouseX, mouseY, a);
 	*///?}
@@ -65,20 +76,26 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 		for (Slot slot : getMenu().slots) {
 			//? >26.3 {
 			graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, x + slot.x - 2, y + slot.y, 18, 18);
-			//?} else {
+			//?} else if <26.1 {
+			/*graphics.blitSprite(SLOT_SPRITE, x + slot.x - 2, y + slot.y, 18, 18);
+			*///?} else {
 			/*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x + slot.x - 2, y + slot.y, 18, 18);
 			*///?}
 		}
 	}
 
+    //~ if <26.1 'GuiGraphicsExtractor g' -> 'GuiGraphics g'
     private static void part(GuiGraphicsExtractor g, int x, int y, int u, int v, int w, int h, int rW, int rH) {
         //? >26.3 {
         g.blit(GuiPipeline.TEXTURED, GUI_SPRITE, x, y, u, v, w, h, rW, rH, 256, 256);
-        //?} else {
+        //?} else if <26.1 {
+        /*g.blit(GUI_SPRITE, x, y, w, h, u, v, rW, rH, 256, 256);
+        *///?} else {
         /*g.blit(RenderPipelines.GUI_TEXTURED, GUI_SPRITE, x, y, u, v, w, h, rW, rH, 256, 256);
         *///?}
     }
 
+	//? >=26.1 {
 	@Override
 	public boolean keyPressed(@NotNull KeyEvent event) {
 		if (ModKeybinds.OPEN_BACKPACK.matches(event)) {
@@ -87,4 +104,20 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 		}
 		return super.keyPressed(event);
 	}
+	//?} else {
+	/*@Override
+	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+		if (ModKeybinds.OPEN_BACKPACK.matches(keyCode, scanCode)) {
+			onClose();
+			return true;
+		}
+		return super.keyPressed(keyCode, scanCode, modifiers);
+	}
+
+	@Override
+	public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		super.render(graphics, mouseX, mouseY, partialTick);
+		renderTooltip(graphics, mouseX, mouseY);
+	}
+	*///?}
 }

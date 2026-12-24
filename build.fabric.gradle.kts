@@ -21,11 +21,12 @@ repositories {
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     strictMaven("https://maven.blamejared.com/", "BlameJared", "mezz.jei")
     strictMaven("https://maven.fzzyhmstrs.me/", "Fzzy Config", "me.fzzyhmstrs")
-    strictMaven("https://maven.terraformersmc.com/", "TerraformersMC", "com.terraformersmc")
+    strictMaven("https://maven.terraformersmc.com/", "TerraformersMC", "com.terraformersmc", "dev.emi")
     strictMaven("https://maven.caffeinemc.net/releases", "CaffeineMC", "net.caffeinemc")
     strictMaven("https://maven.su5ed.dev/releases", "Sinytra", "org.sinytra.forgified-fabric-api")
     strictMaven("https://maven.nucleoid.xyz/releases", "Nucleoid")
     strictMaven("https://maven.theillusivec4.top/", "TheIllusiveC4")
+    strictMaven("https://maven.ladysnake.org/releases", "Ladysnake Libs")
     ivy {
         url = uri("https://github.com/pajicadvance/Mixson/releases/download/")
         patternLayout {
@@ -151,6 +152,15 @@ fletchingTable {
 
 tasks {
     processResources {
+        if (sc.current.parsed < "26.1") {
+            val overlay = rootProject.file("src/main/versioned/1.21.1")
+            val overlaidPaths = overlay.walkTopDown().filter { it.isFile }
+                .map { it.relativeTo(overlay).invariantSeparatorsPath }.toSet()
+            from(overlay)
+            exclude { it.path in overlaidPaths && !it.file.startsWith(overlay) }
+            exclude("data/*/recipe/*_dyed.json")
+        }
+
         fun MutableMap<String, String>.register(key: String, property: String) {
             val value: String = sc.properties[property]
             inputs.property(key, value)

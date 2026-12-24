@@ -1,5 +1,7 @@
 package me.pajic.tiered_backpacks.mixin.client;
 
+//? >=26.1 {
+
 import me.pajic.tiered_backpacks.render.BackpackLayer;
 import me.pajic.tiered_backpacks.render.BackpackRenderState;
 import me.pajic.tiered_backpacks.util.BackpackUtil;
@@ -40,3 +42,4 @@ public abstract class AvatarRendererMixin<T extends Avatar & ClientAvatarEntity>
 		if (!backpack.isEmpty() && !state.chestEquipment.has(DataComponents.GLIDER)) state.showCape = false;
 	}
 }
+//?}

@@ -17,7 +17,13 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import org.jetbrains.annotations.Nullable;
+//? >=26.1 {
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
+//?} else {
+/*import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
+*///?}
 
 public class DetachBackpackRecipe extends CustomRecipe {
 
@@ -33,6 +39,8 @@ public class DetachBackpackRecipe extends CustomRecipe {
 	}
 
 	private DetachBackpackRecipe(List<ItemStack> exampleInputs, ItemStack exampleOutput) {
+		//? <26.1
+		//super(CraftingBookCategory.MISC);
 		this.exampleInputs = exampleInputs.stream().map(ItemStack::copy).toList();
 		this.exampleOutput = exampleOutput.copy();
 	}
@@ -46,10 +54,27 @@ public class DetachBackpackRecipe extends CustomRecipe {
 		return exampleOutput.copy();
 	}
 
+	//? >=26.1 {
 	@Override
 	public @NotNull List<RecipeDisplay> display() {
 		return exampleOutput.isEmpty() ? super.display() : RecipeExamples.display(exampleInputs, exampleOutput);
 	}
+	//?} else {
+	/*@Override
+	public @NotNull NonNullList<Ingredient> getIngredients() {
+		return RecipeExamples.ingredients(exampleInputs);
+	}
+
+	@Override
+	public @NotNull ItemStack getResultItem(@NotNull HolderLookup.Provider registries) {
+		return exampleOutput();
+	}
+
+	@Override
+	public boolean canCraftInDimensions(int width, int height) {
+		return width * height >= 1;
+	}
+	*///?}
 
 	@Override
 	public boolean isSpecial() {
@@ -64,6 +89,7 @@ public class DetachBackpackRecipe extends CustomRecipe {
 	}
 
 	@Override
+	//~ if <26.1 'CraftingInput inputStacks' -> 'CraftingInput inputStacks, @NotNull HolderLookup.Provider registries'
 	public @NotNull ItemStack assemble(CraftingInput inputStacks) {
 		ItemStack backpack = ItemStack.EMPTY;
 		ItemStack input = inputStacks.getItem(0);

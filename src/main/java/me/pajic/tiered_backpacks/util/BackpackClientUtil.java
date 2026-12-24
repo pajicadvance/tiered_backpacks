@@ -26,6 +26,7 @@ public class BackpackClientUtil {
 					client.player.playSound(SoundEvents.BUNDLE_INSERT);
                     MultiLoaderUtil.INSTANCE.sendToServer(new ModNetworking.C2SOpenBackpackPayload(1));
 				} else if (TieredBackpacks.CONFIG.canOpenFromInventory.get()) {
+					//~ if <26.1 'getNonEquipmentItems()' -> 'items'
 					if (client.player.getInventory().getNonEquipmentItems().stream().anyMatch(stack -> stack.is(BackpackUtil.BACKPACKS))) {
 						client.player.playSound(SoundEvents.BUNDLE_INSERT);
                         MultiLoaderUtil.INSTANCE.sendToServer(new ModNetworking.C2SOpenBackpackPayload(0));

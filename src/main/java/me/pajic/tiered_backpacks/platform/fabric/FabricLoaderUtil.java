@@ -6,8 +6,13 @@ import me.pajic.tiered_backpacks.network.ModNetworking;
 import me.pajic.tiered_backpacks.platform.MultiLoaderUtil;
 import me.pajic.tiered_backpacks.ui.BackpackMenu;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+//? >=26.1 {
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+//?} else {
+/*import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+*///?}
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -39,6 +44,7 @@ public class FabricLoaderUtil implements MultiLoaderUtil {
 
     @Override
     public MenuType<BackpackMenu> constructMenu() {
+        //~ if <26.1 'ExtendedMenuType' -> 'ExtendedScreenHandlerType'
         return new ExtendedMenuType<>(BackpackMenu::new, ModNetworking.S2CBackpackScreenPayload.CODEC);
     }
 
@@ -46,6 +52,7 @@ public class FabricLoaderUtil implements MultiLoaderUtil {
     @Override
     public void openBackpackScreen(Player player, ItemStack backpack, MenuConstructor menuConstructor) {
         if (!player.level().isClientSide()) {
+            //~ if <26.1 'ExtendedMenuProvider' -> 'ExtendedScreenHandlerFactory'
             player.openMenu(new ExtendedMenuProvider<ModNetworking.S2CBackpackScreenPayload>() {
                 @Override
                 public AbstractContainerMenu createMenu(int i, @NotNull Inventory inventory, @NotNull Player player) {

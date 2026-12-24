@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
+//~ if <26.1 'client.network.ClientPacketDistributor' -> 'network.PacketDistributor'
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 
@@ -25,12 +26,20 @@ public class NeoforgeLoaderUtil implements MultiLoaderUtil {
 
     @Override
     public boolean isDevEnv() {
+        //? >=26.1 {
         return !FMLLoader.getCurrent().isProduction();
+        //?} else {
+        /^return !FMLLoader.isProduction();
+        ^///?}
     }
 
     @Override
     public void sendToServer(CustomPacketPayload payload) {
+        //? >=26.1 {
         ClientPacketDistributor.sendToServer(payload);
+        //?} else {
+        /^PacketDistributor.sendToServer(payload);
+        ^///?}
     }
 
     @Override

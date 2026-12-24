@@ -166,6 +166,15 @@ fletchingTable {
 
 tasks {
     processResources {
+        if (sc.current.parsed < "26.1") {
+            val overlay = rootProject.file("src/main/versioned/1.21.1")
+            val overlaidPaths = overlay.walkTopDown().filter { it.isFile }
+                .map { it.relativeTo(overlay).invariantSeparatorsPath }.toSet()
+            from(overlay)
+            exclude { it.path in overlaidPaths && !it.file.startsWith(overlay) }
+            exclude("data/*/recipe/*_dyed.json")
+        }
+
         fun MutableMap<String, String>.register(key: String, property: String) {
             val value: String = sc.properties[property]
             inputs.property(key, value)

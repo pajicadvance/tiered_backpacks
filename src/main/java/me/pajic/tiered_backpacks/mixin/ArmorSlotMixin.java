@@ -18,7 +18,7 @@ public class ArmorSlotMixin {
     )
     private boolean modifyMayPickup(
             boolean original,
-            @Local(name = "itemStack") ItemStack itemStack,
+            @Local ItemStack itemStack,
             @Local(argsOnly = true) Player player
     ) {
 		return BackpackUtil.canUnequipBackpack(player, itemStack) && original;

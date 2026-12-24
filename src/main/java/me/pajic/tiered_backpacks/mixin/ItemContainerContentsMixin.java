@@ -1,5 +1,7 @@
 package me.pajic.tiered_backpacks.mixin;
 
+//? >=26.1 {
+
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import me.pajic.tiered_backpacks.component.ModDataComponents;
@@ -44,3 +46,4 @@ public class ItemContainerContentsMixin {
 		original.call(context, consumer, flag, components);
 	}
 }
+//?}

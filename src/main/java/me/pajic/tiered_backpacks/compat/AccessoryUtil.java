@@ -12,7 +12,10 @@ public interface AccessoryUtil {
     @Nullable AccessoryUtil INSTANCE = makeInstance();
 
     @Nullable static AccessoryUtil makeInstance() {
+        //? !(neoforge && <26.1) {
+        //~ if <26.1 'TrinketsCompat' -> 'TrinketsLegacyCompat'
         if (CompatFlags.TRINKETS_LOADED) return new TrinketsCompat();
+        //?}
         if (CompatFlags.OHMEGA_LOADED) return new OhmegaCompat();
         //? neoforge
         //if (CompatFlags.CURIOS_LOADED) return new CuriosCompat();

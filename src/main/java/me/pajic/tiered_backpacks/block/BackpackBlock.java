@@ -4,6 +4,7 @@ package me.pajic.tiered_backpacks.block;
 //import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+//? >=26.1
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+//? >=26.1
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -33,15 +35,28 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+//? <26.1 {
+/*import me.pajic.tiered_backpacks.tooltip.BackpackTooltip;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.RenderShape;
+*///?}
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+//? <26.1 {
+/*import java.util.EnumMap;
+import java.util.List;
+*///?}
 import java.util.Map;
 
 public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+	//~ if <26.1 'Shapes.rotateHorizontal' -> 'makeRotatedShapes'
 	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(
 			box(3, 0, 6, 13, 10, 13),
 			box(4, 10, 7, 12, 12, 12),
@@ -99,6 +114,7 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
             @NotNull BlockHitResult hitResult
     ) {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BackpackBlockEntity backpack) backpack.open(player);
+		//~ if <26.1 'SUCCESS' -> 'sidedSuccess(level.isClientSide())'
 		return InteractionResult.SUCCESS;
 	}
 
@@ -109,10 +125,12 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
             @NotNull BlockState state,
             @NotNull Player player
     ) {
+		//~ if <26.1 'preventsBlockDrops' -> 'isCreative'
 		if (player.preventsBlockDrops() && level.getBlockEntity(pos) instanceof BackpackBlockEntity backpack) backpack.discardIfEmpty();
 		return super.playerWillDestroy(level, pos, state, player);
 	}
 
+	//? >=26.1 {
 	@Override @NotNull
 	protected ItemStack getCloneItemStack(
             @NotNull LevelReader level,
@@ -125,6 +143,58 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		}
 		return super.getCloneItemStack(level, pos, state, includeData);
 	}
+	//?} else {
+	/*@Override @NotNull
+	public ItemStack getCloneItemStack(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
+		if (level.getBlockEntity(pos) instanceof BackpackBlockEntity backpack) return backpack.getBackpackWithoutContents();
+		return super.getCloneItemStack(level, pos, state);
+	}
+
+	@Override
+	protected void onRemove(
+            @NotNull BlockState state,
+            @NotNull Level level,
+            @NotNull BlockPos pos,
+            @NotNull BlockState newState,
+            boolean movedByPiston
+    ) {
+		if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof BackpackBlockEntity backpack) backpack.dropBackpack();
+		super.onRemove(state, level, pos, newState, movedByPiston);
+	}
+
+	@Override @NotNull
+	protected RenderShape getRenderShape(@NotNull BlockState state) {
+		return RenderShape.MODEL;
+	}
+
+	@Override @NotNull
+	public String getDescriptionId() {
+		return asItem().getDescriptionId();
+	}
+
+	@Override
+	public void appendHoverText(
+            @NotNull ItemStack stack,
+            @NotNull Item.TooltipContext context,
+            @NotNull List<Component> lines,
+            @NotNull TooltipFlag flag
+    ) {
+		super.appendHoverText(stack, context, lines, flag);
+		BackpackTooltip.addContents(stack, lines);
+	}
+
+	private static Map<Direction, VoxelShape> makeRotatedShapes(VoxelShape north) {
+		Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
+		VoxelShape shape = north;
+		for (Direction direction : new Direction[]{Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+			shapes.put(direction, shape);
+			shape = shape.toAabbs().stream()
+					.map(box -> Shapes.box(1 - box.maxZ, box.minY, box.minX, 1 - box.minZ, box.maxY, box.maxX))
+					.reduce(Shapes.empty(), Shapes::or);
+		}
+		return shapes;
+	}
+	*///?}
 
 	@Override @NotNull
 	protected VoxelShape getShape(
@@ -136,6 +206,7 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		return SHAPES.get(state.getValue(FACING));
 	}
 
+	//? >=26.1 {
 	@Override @NotNull
 	protected BlockState updateShape(
 			@NotNull BlockState state,
@@ -150,6 +221,20 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		if (state.getValue(WATERLOGGED)) ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
 		return super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbourState, random);
 	}
+	//?} else {
+	/*@Override @NotNull
+	protected BlockState updateShape(
+			@NotNull BlockState state,
+            @NotNull Direction direction,
+            @NotNull BlockState neighbourState,
+            @NotNull LevelAccessor level,
+            @NotNull BlockPos pos,
+            @NotNull BlockPos neighbourPos
+	) {
+		if (state.getValue(WATERLOGGED)) level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+		return super.updateShape(state, direction, neighbourState, level, pos, neighbourPos);
+	}
+	*///?}
 
 	@Override @NotNull
 	protected FluidState getFluidState(@NotNull BlockState state) {

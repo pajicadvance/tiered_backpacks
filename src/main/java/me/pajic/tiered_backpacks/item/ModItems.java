@@ -2,6 +2,8 @@ package me.pajic.tiered_backpacks.item;
 
 import me.pajic.tiered_backpacks.compat.AccessoryUtil;
 import me.pajic.tiered_backpacks.util.BackpackTier;
+//? <26.1
+//import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.world.item.Item;
 
 public class ModItems {
@@ -17,6 +19,14 @@ public class ModItems {
         if (AccessoryUtil.INSTANCE != null) return AccessoryUtil.INSTANCE.makeBackpack(tier);
 		return new BackpackItem(tier);
 	}
+
+	//? <26.1 {
+	/*public static void registerCauldronInteractions() {
+		for (Item item : new Item[]{LEATHER_BACKPACK, COPPER_BACKPACK, IRON_BACKPACK, GOLDEN_BACKPACK, DIAMOND_BACKPACK}) {
+			CauldronInteraction.WATER.map().put(item, CauldronInteraction.DYED_ITEM);
+		}
+	}
+	*///?}
 
 	public static void init() {}
 }
